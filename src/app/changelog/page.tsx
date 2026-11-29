@@ -38,31 +38,33 @@ export const metadata: Metadata = {
 type Release = {
   version: string;
   name: string;
+  status?: "released" | "unreleased";
   summary: string;
   notes: string[];
 };
 
 const releases: Release[] = [
   {
-    version: "0.3.0",
+    version: "Next",
     name: "Hardware support and installer guidance",
+    status: "unreleased",
     summary:
-      "The image now boots on bare-metal laptops and desktops, offers LUKS2 full-disk encryption, and explains the desktop while it copies.",
+      "Prepared for the next image: bare-metal firmware support, a Calamares layout configured for LUKS1 full-disk encryption, and installer slides that explain the desktop while it copies.",
     notes: [
       "fluorine-desktop 0.3.0 adds flr-ctl, a Fuzzel system menu bound to SUPER + Escape and reachable from the Waybar SYS indicator.",
       "flr-ctl covers network settings, Bluetooth, display layout, audio, power profiles, keybindings, diagnostics, locking, suspend, reboot, and shutdown.",
       "fluorine-desktop 0.3.0 adds flr-update, which refreshes the package index, lists incoming FluorineOS and security upgrades, and reports a pending reboot.",
       "The chroot resolves the non-free and non-free-firmware components and installs firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, intel-microcode, and amd64-microcode.",
       "cryptsetup-initramfs is installed so the boot initramfs can unlock an encrypted root volume.",
-      "Calamares enables automated partitioning with LUKS2 through enableLuksAutomatedPartitioning and luksGeneration.",
+      "Calamares enables automated partitioning with LUKS1 through enableLuksAutomatedPartitioning and luksGeneration. LUKS2 is not used: the GRUB that Debian 13 ships cannot unlock an Argon2id keyslot.",
       "fluorine-artwork 0.3.0 replaces the installer slideshow with three slides on keybindings, configuration paths, and maintenance commands.",
     ],
   },
   {
     version: "0.2.0",
-    name: "Session helpers and a reproducible image",
+    name: "Session helpers and a release workflow",
     summary:
-      "The desktop grew small, single-purpose helpers, and the ISO build moved into a workflow that produces the same image every run.",
+      "The desktop grew small, single-purpose helpers, and the ISO build moved into a workflow that checks, builds, and publishes the image on every tag.",
     notes: [
       "fluorine-desktop 0.2.0 shipped the flr-* helpers: flr-tui for a persistent terminal, flr-keys for the keybinding cheatsheet, flr-power for profile cycling, flr-shot for screenshots, and flr-bt for Bluetooth.",
       "flr-doctor reports session and repository health from a single command.",
@@ -106,6 +108,11 @@ function ReleaseCard({ release }: { release: Release }) {
         <span className="border-[1.5px] border-hairline bg-canvas px-2 py-1 font-mono text-[11px] tracking-[0.08em] text-accent">
           {release.version}
         </span>
+        {release.status === "unreleased" && (
+          <span className="border-[1.5px] border-hairline px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+            Unreleased
+          </span>
+        )}
         <h2 className="text-xl text-primary sm:text-2xl">{release.name}</h2>
       </div>
 
@@ -146,7 +153,8 @@ export default function Changelog() {
           <p className="mt-5 max-w-2xl text-[15px] leading-[1.65] text-muted">
             Every FluorineOS release, newest first. Entries describe what changed in the
             desktop, the artwork, and the installer, and stay close to the package versions
-            published in the APT archive.
+            published in the APT archive. The next image is listed as unreleased until its
+            tag is published.
           </p>
 
           <div className="mt-12 space-y-6">
