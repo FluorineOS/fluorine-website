@@ -61,7 +61,7 @@ const ctlEntries = [
 
 const doctorLines = [
   { tone: "ok", scope: "session", text: "Hyprland 0.55 on Wayland, native Lua config loaded" },
-  { tone: "ok", scope: "packages", text: "fluorine-desktop 0.5.0 is current in trixie" },
+  { tone: "ok", scope: "packages", text: "fluorine-desktop 0.15.1 is current in trixie" },
   { tone: "ok", scope: "archive", text: "apt-repo trixie signature verified" },
   { tone: "ok", scope: "storage", text: "btrfs root on @, snapper root config active" },
   { tone: "info", scope: "firmware", text: "intel-microcode and firmware-iwlwifi present" },
