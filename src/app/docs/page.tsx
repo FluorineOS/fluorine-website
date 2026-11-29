@@ -220,7 +220,7 @@ export default function DocsPage() {
                 id="installation"
                 index="01"
                 title="Installation"
-                summary="FluorineOS ships as a hybrid UEFI live image with an offline Calamares installer. The target machine needs no network access to install, because every package the desktop requires is already on the medium."
+                summary="FluorineOS ships as a UEFI live image with an offline Calamares installer. The target machine needs no network access to install, because every package the desktop requires is already on the medium."
               >
                 <div>
                   <SubHeading id="requirements">Hardware requirements</SubHeading>
@@ -295,10 +295,9 @@ export default function DocsPage() {
                   </Note>
                   <Prose>
                     <p>
-                      Ventoy works as an alternative: copy the ISO onto the Ventoy
-                      data partition, boot the machine from the Ventoy drive, then
-                      select the image from its menu. No conversion step is needed
-                      because the image is a hybrid ISO.
+                      This is the Linux write method the project documents for this
+                      release. Flint is a separate Windows writer described above;
+                      other writers are not tested against the image.
                     </p>
                   </Prose>
                 </div>
@@ -325,9 +324,11 @@ export default function DocsPage() {
                   <SubHeading id="installer">Installer</SubHeading>
                   <Prose>
                     <p>
-                      Boot the medium and wait for the Hyprland live session. Start
-                      Calamares from the desktop shortcut named{" "}
-                      <code>Install FluorineOS</code>, then follow six steps:
+                      Boot the medium and wait for the Hyprland live session. Press{" "}
+                      <Kbd>SUPER</Kbd> + <Kbd>Escape</Kbd> to open the system menu and
+                      choose <code>Install FluorineOS</code>, then follow six steps.
+                      The shipped desktop file is only reachable through a file
+                      manager, because Hyprland draws no desktop.
                     </p>
                     <ol className="list-decimal space-y-2 pl-5">
                       <li>
@@ -342,8 +343,11 @@ export default function DocsPage() {
                       </li>
                       <li>
                         <strong>Partitions</strong>: erase the disk for an automatic
-                        layout, or partition manually. LUKS encryption is available
-                        in manual mode.
+                        layout configured to create Btrfs subvolumes for the system,
+                        home directories, and snapshots, optionally inside a LUKS1
+                        container. The project does not configure LUKS2 because the
+                        GRUB that Debian 13 ships cannot unlock an Argon2id keyslot.
+                        Manual partitioning is available for a custom layout.
                       </li>
                       <li>
                         <strong>Users</strong>: set the account name, login name, and
@@ -359,6 +363,11 @@ export default function DocsPage() {
                       When the installer finishes, remove the medium and reboot. The
                       installed system starts at the greetd login prompt.
                     </p>
+                    <p>
+                      The shipped configuration does not enable hibernation or add
+                      snapshots to the GRUB menu: rollback runs from the running
+                      system or from the live medium.
+                    </p>
                   </Prose>
                 </div>
               </DocSection>
@@ -373,8 +382,9 @@ export default function DocsPage() {
                   <SubHeading id="login">Login</SubHeading>
                   <Prose>
                     <p>
-                      The machine boots to <code>tuigreet</code> on the first text
-                      console. Enter the username, then the password, and press{" "}
+                      The shipped configuration boots to <code>tuigreet</code> on
+                      virtual console 7 (Ctrl + Alt + F7). Enter the username, then
+                      the password, and press{" "}
                       <Kbd>Enter</Kbd>. The greeter runs{" "}
                       <code>start-hyprland</code>, which establishes the environment
                       and launches the compositor.
@@ -553,10 +563,10 @@ export default function DocsPage() {
                     <p>
                       <Kbd>SUPER</Kbd> + <Kbd>L</Kbd> locks the session
                       immediately. <code>hypridle</code> applies the same lock when
-                      the workstation is left unattended: the display dims after 120
-                      seconds, the session locks after 300 seconds, and the panel
-                      powers down after 360 seconds. Activity restores brightness and
-                      cancels the pending lock.
+                      the workstation is left unattended: it is configured to dim
+                      the display after 5 minutes, lock the session after 10 minutes,
+                      and suspend after 20 minutes while running on battery. Activity
+                      restores brightness and resets the idle timers.
                     </p>
                     <p>
                       <code>hyprlock</code> is the only locker in the image. It is
