@@ -189,7 +189,7 @@ export function ArchitectureInstall() {
       id="architecture"
       eyebrow="Specifications and deployment"
       title="System architecture and installation"
-      description="FluorineOS targets standard x86_64 hardware with UEFI firmware. Verified on physical workstations and virtualization hosts."
+      description="FluorineOS targets standard x86_64 hardware with UEFI firmware. Releases are built and boot-tested in UEFI virtual machines with QEMU and OVMF."
     >
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         <div className="space-y-6 lg:col-span-5">
@@ -302,12 +302,13 @@ export function ArchitectureInstall() {
               id="flint-title"
               className="mt-2 text-[15px] font-semibold text-primary"
             >
-              FluorineOS recommends Flint for writing USB media
+              Flint, a Windows writer for the image
             </h4>
             <p className="mt-2 text-[13px] leading-[1.65] text-muted">
-              Flint is our native Windows companion: a PyQt6 application that
-              talks to the drive through Win32 disk I/O with unbuffered writes,
-              then reads it back and compares every byte against a SHA-256
+              Flint is a separate open-source Windows utility, not maintained by
+              the FluorineOS project: a PyQt6 application that talks to the drive
+              through Win32 disk I/O with unbuffered writes, then reads it back and
+              compares every byte against a SHA-256
               digest of the image. It runs as a portable executable, needs no
               installation, and refuses to touch a drive until you type the
               serial of the one you selected.
