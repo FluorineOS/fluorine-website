@@ -8,7 +8,6 @@ import { IconClose, IconDownload, IconGithub, IconMenu } from "./Icons";
 
 const navLinks = [
   { id: "preview", label: "Preview" },
-  { id: "qualities", label: "Qualities" },
   { id: "interface", label: "Interface" },
   { id: "keybindings", label: "Keybindings" },
   { id: "architecture", label: "Architecture" },
@@ -22,7 +21,6 @@ const navLinks = [
 // after its heading arrives.
 const scrollTargets = [
   "preview",
-  "qualities",
   "interface",
   "keybindings",
   "architecture",
