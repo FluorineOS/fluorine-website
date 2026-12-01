@@ -42,7 +42,7 @@ export function Repositories() {
       id="repositories"
       eyebrow="Ecosystem"
       title="Organization repositories"
-      description="FluorineOS is developed as a collection of modular repositories under the FluorineOS GitHub organization."
+      description="Source repositories under the FluorineOS GitHub organization."
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {repos.map((repo) => (

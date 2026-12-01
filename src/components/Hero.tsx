@@ -46,12 +46,12 @@ export function Hero() {
             id="hero-title"
             className="mt-7 text-balance text-[2.25rem] leading-[1.08] text-primary sm:text-5xl sm:leading-[1.05] lg:text-6xl"
           >
-            A clean, customizable Wayland workstation.
+            FluorineOS Workstation
           </h1>
 
           <p className="mt-6 max-w-2xl text-pretty text-[15px] leading-[1.6] text-muted sm:text-base">
-            Built on Debian 13 and Hyprland. Cohesive out of the box, configured
-            in readable plain text, and engineered for focused daily development.
+            Debian 13 Trixie with Hyprland 0.55+, native Lua configuration, and
+            an offline Calamares installer.
           </p>
 
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">

@@ -38,7 +38,6 @@ export const metadata: Metadata = {
 type Release = {
   version: string;
   name: string;
-  status?: "released" | "unreleased";
   summary: string;
   notes: string[];
 };
@@ -47,16 +46,12 @@ const releases: Release[] = [
   {
     version: "0.3.0",
     name: "Desktop control and maintenance",
-    status: "released",
     summary:
       "Released the 0.3.0 image with an expanded desktop control layer, maintenance tools, installer branding, and rebuilt desktop, artwork, and keyring packages.",
     notes: [
       "fluorine-desktop 0.3.0 adds flr-ctl, a Fuzzel system menu bound to SUPER + Escape and reachable from the Waybar SYS indicator.",
       "flr-ctl covers network settings, Bluetooth, display layout, audio, power profiles, keybindings, diagnostics, locking, suspend, reboot, and shutdown.",
       "fluorine-desktop 0.3.0 adds flr-update, which refreshes the package index, lists incoming FluorineOS and security upgrades, and reports a pending reboot.",
-      "The chroot resolves the non-free and non-free-firmware components and installs firmware-linux-nonfree, firmware-iwlwifi, firmware-realtek, firmware-atheros, intel-microcode, and amd64-microcode.",
-      "cryptsetup-initramfs is installed so the boot initramfs can unlock an encrypted root volume.",
-      "Calamares enables automated partitioning with LUKS1 through enableLuksAutomatedPartitioning and luksGeneration. LUKS2 is not used: the GRUB that Debian 13 ships cannot unlock an Argon2id keyslot.",
       "fluorine-artwork 0.3.0 replaces the installer slideshow with three slides on keybindings, configuration paths, and maintenance commands.",
     ],
   },
@@ -108,11 +103,6 @@ function ReleaseCard({ release }: { release: Release }) {
         <span className="border-[1.5px] border-hairline bg-canvas px-2 py-1 font-mono text-[11px] tracking-[0.08em] text-accent">
           {release.version}
         </span>
-        {release.status === "unreleased" && (
-          <span className="border-[1.5px] border-hairline px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
-            Unreleased
-          </span>
-        )}
         <h2 className="text-xl text-primary sm:text-2xl">{release.name}</h2>
       </div>
 
@@ -151,10 +141,7 @@ export default function Changelog() {
             Changelog
           </h1>
           <p className="mt-5 max-w-2xl text-[15px] leading-[1.65] text-muted">
-            Every FluorineOS release, newest first. Entries describe what changed in the
-            desktop, the artwork, and the installer, and stay close to the package versions
-            published in the APT archive. The next image is listed as unreleased until its
-            tag is published.
+            Published releases, newest first.
           </p>
 
           <div className="mt-12 space-y-6">

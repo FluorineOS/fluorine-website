@@ -70,7 +70,7 @@ export function InterfaceTour() {
       id="interface"
       eyebrow="Interface tour"
       title="The running desktop"
-      description="Frames captured in a UEFI QEMU virtual machine from a development build; the version strings they show predate the current release. Panels, borders, and accent colours come from the shipped configuration."
+      description="Screenshots of the desktop interface."
     >
       <div
         role="tablist"

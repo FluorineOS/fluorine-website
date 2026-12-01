@@ -29,8 +29,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-3 text-[13px] leading-[1.6] text-muted">
-              A Debian 13 and Hyprland Wayland workstation. Cohesive out of the
-              box, configured in readable plain text.
+              Debian 13 Trixie and Hyprland 0.55+ for amd64.
             </p>
           </div>
 

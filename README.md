@@ -3,28 +3,12 @@
 `Debian 13 Trixie | Hyprland 0.55+ | x86_64`
 
 Official web portal and documentation interface for FluorineOS, built with Next.js,
-TypeScript, and Tailwind CSS. The design reproduces the AMOLED Void visual language of the
-desktop environment.
+TypeScript, and Tailwind CSS.
 
 [Latest Release][releases] | [Main Repository][main] | [APT Repository][apt] | [Issues][issues]
 
 > Looking for official FluorineOS ISO images? Download release media and verify SHA256
 > checksums from the [FluorineOS/fluorine][main] repository.
-
-## Design Tokens
-
-The web interface enforces the exact color tokens and hairline border geometry defined by
-the distribution design specification:
-
-| Token | Hex | Role |
-| --- | --- | --- |
-| Void canvas | `#000000` | Pure black application and body canvas |
-| Raised carbon | `#0A0D10` | Elevated surfaces, cards, and navigation panels |
-| Inactive border | `#1C2229` | 1.5px hairline borders on cards and inputs |
-| Reactive lime | `#B4F03A` | Focus states, active indicators, and primary CTAs |
-| Deep moss | `#2A3812` | Text selection and active table rows |
-| Primary text | `#E2E8F0` | High-contrast body typography |
-| Muted text | `#6E7681` | Secondary descriptions and metadata labels |
 
 ## Local Development
 

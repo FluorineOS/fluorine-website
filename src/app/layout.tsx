@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 const title = "FluorineOS - Debian 13 and Hyprland Wayland Workstation";
 const description =
-  "Official website and documentation portal for FluorineOS. A clean, customizable Wayland workstation built on Debian 13 (Trixie) and Hyprland 0.55+.";
+  "FluorineOS documentation and downloads. Debian 13 Trixie, Hyprland 0.55+, and amd64.";
 
 export const metadata: Metadata = {
   title,
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description:
-      "A clean, customizable Wayland workstation built on Debian 13 (Trixie) and Hyprland 0.55+. Cohesive out of the box, configured in readable plain text.",
+      "FluorineOS documentation and downloads. Debian 13 Trixie, Hyprland 0.55+, and amd64.",
     url: "https://fluorineos.pages.dev",
     siteName: "FluorineOS",
     locale: "en_US",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description:
-      "A clean, customizable Wayland workstation built on Debian 13 (Trixie) and Hyprland 0.55+.",
+      "FluorineOS documentation and downloads. Debian 13 Trixie, Hyprland 0.55+, and amd64.",
     images: ["/fluorine-banner.png"],
   },
   robots: {
