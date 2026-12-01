@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { InterfaceTour } from "@/components/InterfaceTour";
 import { Keybindings } from "@/components/Keybindings";
 import { ArchitectureInstall } from "@/components/ArchitectureInstall";
 import { Repositories } from "@/components/Repositories";
@@ -18,7 +17,6 @@ export default function Home() {
       <Navbar />
       <main id="main" className="flex-1">
         <Hero />
-        <InterfaceTour />
         <Keybindings />
         <ArchitectureInstall />
         <Repositories />
