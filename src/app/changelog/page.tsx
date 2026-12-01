@@ -45,11 +45,11 @@ type Release = {
 
 const releases: Release[] = [
   {
-    version: "Next",
-    name: "Hardware support and installer guidance",
-    status: "unreleased",
+    version: "0.3.0",
+    name: "Desktop control and maintenance",
+    status: "released",
     summary:
-      "Prepared for the next image: bare-metal firmware support, a Calamares layout configured for LUKS1 full-disk encryption, and installer slides that explain the desktop while it copies.",
+      "Released the 0.3.0 image with an expanded desktop control layer, maintenance tools, installer branding, and rebuilt desktop, artwork, and keyring packages.",
     notes: [
       "fluorine-desktop 0.3.0 adds flr-ctl, a Fuzzel system menu bound to SUPER + Escape and reachable from the Waybar SYS indicator.",
       "flr-ctl covers network settings, Bluetooth, display layout, audio, power profiles, keybindings, diagnostics, locking, suspend, reboot, and shutdown.",
