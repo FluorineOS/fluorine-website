@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { IconDownload, IconExternal } from "./Icons";
 import LightRays from "./LightRays";
-import { WorkstationPreview } from "./WorkstationPreview";
 
 const platformMeta = ["Debian 13 Trixie", "Hyprland 0.55+", "amd64 (x86_64)"];
 
@@ -88,7 +87,6 @@ export function Hero() {
           </div>
         </div>
 
-        <WorkstationPreview />
       </div>
     </section>
   );
