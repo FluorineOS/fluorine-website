@@ -21,7 +21,6 @@
 /build
 
 # misc
-/AGENTS.md
 .DS_Store
 *.pem
 
@@ -44,3 +43,24 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local AI workflow, agent instructions, and private source-of-truth files
+SOURCE_OF_TRUTH/
+AGENTS.md
+**/AGENTS.md
+CLAUDE.md
+**/CLAUDE.md
+.claude/
+.cursor/
+.cursorrules
+.cline/
+.clinerules
+.roo/
+.roorules
+.opencode/
+opencode.json
+.freebuff/
+.kilo/
+.github/copilot-instructions.md
+.github/instructions/
+*.transcript.jsonl
