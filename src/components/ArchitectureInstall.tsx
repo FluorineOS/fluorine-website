@@ -180,7 +180,7 @@ const releaseImage = {
   version: "0.3.0",
   name: "FluorineOS-0.3.0-amd64.iso",
   size: "1.64 GiB (1763039232 bytes)",
-  digest: "f6668c7f866b2ca14e86114dc0ef1c8e6b405fd63fd65460fde2ea8997ba7c",
+  digest: "f6668c7f866b2cafa14e86114dc0ef1c8e6b405fd63fd65460fde2ea8997ba7c",
 };
 
 export function ArchitectureInstall() {

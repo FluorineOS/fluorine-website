@@ -32,6 +32,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate release checksum
+        run: |
+          set -euo pipefail
+          bad="$(grep -rnoE '"[a-f0-9]{40,63}"' src || true)"
+          if [ -n "${bad}" ]; then
+            printf 'Malformed SHA-256 digest(s) found in src (expected exactly 64 hexadecimal characters):\n%s\n' "${bad}" >&2
+            exit 1
+          fi
+          if ! grep -rq 'f6668c7f866b2cafa14e86114dc0ef1c8e6b405fd63fd65460fde2ea8997ba7c' src; then
+            printf 'The v0.3.0 release SHA-256 digest was not found in src\n' >&2
+            exit 1
+          fi
+          printf 'SHA-256 release digest format and value OK\n'
+
       - name: Lint
         run: npm run lint
 
