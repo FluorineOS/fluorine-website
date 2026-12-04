@@ -16,7 +16,7 @@ const navLinks = [
 // Ordered by document position. Install is nested inside the architecture
 // section, so it is a normal target here: the last heading to cross the active
 // line wins, and Architecture stays highlighted until Install actually reaches
-// the header. Repositories closes the run, so no section pill stays highlighted
+// the header. Repositories closes the run, so no section link stays highlighted
 // after its heading arrives.
 const scrollTargets = [
   "interface",
@@ -29,12 +29,11 @@ const scrollTargets = [
 // Offset of the sticky header plus a small breathing room.
 const ACTIVE_LINE = 96;
 
-// Every entry reserves the border box in both states, so switching the pill on
-// and off never changes the width, height, or baseline of the row.
-const pillBase =
-  "inline-flex items-center whitespace-nowrap rounded-md border-[1.5px] px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3";
-const pillActive = "border-hairline bg-surface text-accent";
-const pillIdle =
+// Every entry reserves its border box in both states to keep the row geometry fixed.
+const navLinkBase =
+  "inline-flex items-center whitespace-nowrap border-[1.5px] px-2.5 py-2 text-[13px] font-normal transition-colors xl:px-3";
+const navLinkActive = "border-hairline bg-surface text-accent";
+const navLinkIdle =
   "border-transparent text-muted hover:border-hairline hover:bg-surface hover:text-primary";
 
 export function Navbar() {
@@ -138,7 +137,7 @@ export function Navbar() {
                 <a
                   href={sectionHref(link.id)}
                   aria-current={isActive(link.id) ? "true" : undefined}
-                  className={`${pillBase} ${isActive(link.id) ? pillActive : pillIdle}`}
+                  className={`${navLinkBase} ${isActive(link.id) ? navLinkActive : navLinkIdle}`}
                 >
                   {link.label}
                 </a>
@@ -148,7 +147,7 @@ export function Navbar() {
               <Link
                 href="/docs"
                 aria-current={onDocs ? "page" : undefined}
-                className={`${pillBase} ${onDocs ? pillActive : pillIdle}`}
+                className={`${navLinkBase} ${onDocs ? navLinkActive : navLinkIdle}`}
               >
                 Docs
               </Link>
@@ -157,7 +156,7 @@ export function Navbar() {
               <Link
                 href="/changelog"
                 aria-current={onChangelog ? "page" : undefined}
-                className={`${pillBase} ${onChangelog ? pillActive : pillIdle}`}
+                className={`${navLinkBase} ${onChangelog ? navLinkActive : navLinkIdle}`}
               >
                 Changelog
               </Link>
@@ -170,7 +169,7 @@ export function Navbar() {
             href="https://github.com/FluorineOS/fluorine"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-10 shrink-0 items-center gap-2 border-[1.5px] border-hairline bg-surface px-3 text-[12px] font-medium text-primary transition-colors hover:border-accent sm:inline-flex lg:hidden xl:inline-flex"
+            className="hidden h-10 shrink-0 items-center gap-2 border-[1.5px] border-hairline bg-surface px-3 text-[12px] font-normal text-primary transition-colors hover:border-accent sm:inline-flex lg:hidden xl:inline-flex"
           >
             <IconGithub className="h-3.5 w-3.5" />
             <span>GitHub</span>
@@ -210,8 +209,8 @@ export function Navbar() {
                     href={sectionHref(link.id)}
                     onClick={() => setOpen(false)}
                     aria-current={isActive(link.id) ? "true" : undefined}
-                    className={`flex w-full items-center rounded-md border-[1.5px] px-3 py-2 text-sm font-medium transition-colors ${
-                      isActive(link.id) ? pillActive : pillIdle
+                    className={`flex w-full items-center border-[1.5px] px-3 py-2 text-sm font-normal transition-colors ${
+                      isActive(link.id) ? navLinkActive : navLinkIdle
                     }`}
                   >
                     {link.label}
@@ -223,8 +222,8 @@ export function Navbar() {
                   href="/docs"
                   onClick={() => setOpen(false)}
                   aria-current={onDocs ? "page" : undefined}
-                  className={`flex w-full items-center rounded-md border-[1.5px] px-3 py-2 text-sm font-medium transition-colors ${
-                    onDocs ? pillActive : pillIdle
+                  className={`flex w-full items-center border-[1.5px] px-3 py-2 text-sm font-normal transition-colors ${
+                    onDocs ? navLinkActive : navLinkIdle
                   }`}
                 >
                   Docs
@@ -235,8 +234,8 @@ export function Navbar() {
                   href="/changelog"
                   onClick={() => setOpen(false)}
                   aria-current={onChangelog ? "page" : undefined}
-                  className={`flex w-full items-center rounded-md border-[1.5px] px-3 py-2 text-sm font-medium transition-colors ${
-                    onChangelog ? pillActive : pillIdle
+                  className={`flex w-full items-center border-[1.5px] px-3 py-2 text-sm font-normal transition-colors ${
+                    onChangelog ? navLinkActive : navLinkIdle
                   }`}
                 >
                   Changelog
@@ -249,7 +248,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center justify-center gap-2 border-[1.5px] border-hairline bg-surface px-3 py-2.5 text-xs font-medium text-primary transition-colors hover:border-accent"
+                className="inline-flex items-center justify-center gap-2 border-[1.5px] border-hairline bg-surface px-3 py-2.5 text-xs font-normal text-primary transition-colors hover:border-accent"
               >
                 <IconGithub className="h-4 w-4" />
                 <span>View source on GitHub</span>

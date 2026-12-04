@@ -844,7 +844,7 @@ sudo apt upgrade`}
                   </div>
                   <Link
                     href="https://github.com/FluorineOS/fluorine/issues"
-                    className="inline-flex shrink-0 items-center gap-2 border-[1.5px] border-hairline bg-surface px-3 py-2 text-[12px] font-medium text-primary transition-colors hover:border-accent"
+                    className="inline-flex shrink-0 items-center gap-2 border-[1.5px] border-hairline bg-surface px-3 py-2 text-[12px] font-normal text-primary transition-colors hover:border-accent"
                   >
                     <span>Open an issue</span>
                     <IconArrowRight className="h-3.5 w-3.5" />

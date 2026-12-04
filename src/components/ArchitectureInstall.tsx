@@ -138,7 +138,7 @@ const steps: { label: string; title: string; description: string; command: strin
     label: "Step 3",
     title: "Add the APT repository on Debian 13",
     description:
-      "Optional. Install the desktop stack on an existing trixie system instead of reinstalling.",
+      "Optional. Install the desktop stack on an existing trixie system. Confirm the archive key fingerprint is DCF8 D117 1411 43E6 5F93 0B55 206E 4955 40B3 6253 before installation.",
     command: `# Download the archive signing key
 curl -fsSLo /tmp/fluorineos-archive-keyring.asc https://fluorineos.github.io/apt-repo/fluorineos-archive-keyring.asc
 sudo install -m 0644 /tmp/fluorineos-archive-keyring.asc /usr/share/keyrings/fluorineos-archive-keyring.asc
@@ -153,8 +153,11 @@ Architectures: amd64
 Signed-By: /usr/share/keyrings/fluorineos-archive-keyring.asc
 EOF
 
-# Refresh the package index and install the desktop stack
-sudo apt-get update && sudo apt-get install -y fluorine-desktop`,
+# Verify the signed archive, install its managed keyring, then refresh again
+sudo apt-get update
+sudo apt-get install -y fluorine-keyring
+sudo apt-get update
+sudo apt-get install -y fluorine-desktop`,
   },
 ];
 
@@ -239,7 +242,7 @@ export function ArchitectureInstall() {
             </div>
             <Link
               href="https://github.com/FluorineOS/fluorine/releases/tag/v0.3.0"
-              className="inline-flex shrink-0 items-center justify-center gap-2 border-[1.5px] border-hairline bg-surface px-3 py-2 text-[12px] font-medium text-primary transition-colors hover:border-accent"
+              className="inline-flex shrink-0 items-center justify-center gap-2 border-[1.5px] border-hairline bg-surface px-3 py-2 text-[12px] font-normal text-primary transition-colors hover:border-accent"
             >
               <IconDownload className="h-3.5 w-3.5" />
               <span>Get the ISO</span>
@@ -346,7 +349,7 @@ export function ArchitectureInstall() {
                 href="https://github.com/flintusb/Flint"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border-[1.5px] border-hairline bg-canvas px-3 py-2 text-[12px] font-medium text-primary transition-colors hover:border-accent"
+                className="inline-flex items-center gap-2 border-[1.5px] border-hairline bg-canvas px-3 py-2 text-[12px] font-normal text-primary transition-colors hover:border-accent"
               >
                 <IconGithub className="h-3.5 w-3.5" />
                 <span>Source on GitHub</span>

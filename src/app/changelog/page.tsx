@@ -49,10 +49,10 @@ const releases: Release[] = [
     summary:
       "Released the 0.3.0 image with an expanded desktop control layer, maintenance tools, installer branding, and rebuilt desktop, artwork, and keyring packages.",
     notes: [
-      "fluorine-desktop 0.3.0 adds flr-ctl, a Fuzzel system menu bound to SUPER + Escape and reachable from the Waybar SYS indicator.",
+      "fluorine-desktop 0.17.0 adds flr-ctl, a Fuzzel system menu bound to SUPER + Escape and reachable from the Waybar SYS indicator.",
       "flr-ctl covers network settings, Bluetooth, display layout, audio, power profiles, keybindings, diagnostics, locking, suspend, reboot, and shutdown.",
-      "fluorine-desktop 0.3.0 adds flr-update, which refreshes the package index, lists incoming FluorineOS and security upgrades, and reports a pending reboot.",
-      "fluorine-artwork 0.3.0 replaces the installer slideshow with three slides on keybindings, configuration paths, and maintenance commands.",
+      "fluorine-desktop 0.17.0 adds flr-update, which refreshes the package index, lists incoming FluorineOS and security upgrades, and reports a pending reboot.",
+      "fluorine-artwork 0.8.2 replaces the installer slideshow with three slides on keybindings, configuration paths, and maintenance commands.",
     ],
   },
   {

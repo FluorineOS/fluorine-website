@@ -1,28 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Jersey_15, Space_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-
-// Pixel display face for h1, h2, and the wordmark. Jersey 15 is a
-// bitmap-derived cut with a single 400 weight, so it must never be bolded or
-// synthesised: either would break its pixel grid.
-const jersey15 = Jersey_15({
-  variable: "--font-pixel",
-  weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600"],
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
   display: "swap",
 });
 
@@ -89,7 +79,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${jersey15.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-canvas font-sans text-primary">
         {children}

@@ -67,14 +67,14 @@ export const docGroups: DocGroup[] = [
 const ACTIVE_LINE = 96;
 
 // A sidebar click scrolls smoothly through every heading on the way to its
-// target. The observer stays quiet for this long so the pill does not flicker
+// target. The observer stays quiet for this long so the active link does not flicker
 // onto the intermediate sections while the page is moving.
 const CLICK_LOCK_MS = 650;
 
 const firstSection = docGroups[0].id;
 
 const linkBase =
-  "flex w-full items-center justify-between px-3 py-2 rounded-md border-[1.5px] transition-colors";
+  "flex w-full items-center justify-between px-3 py-2 border-[1.5px] transition-colors";
 const linkActive = "border-hairline bg-surface text-accent";
 const linkIdle =
   "border-transparent text-muted hover:border-hairline hover:bg-surface hover:text-primary";
@@ -213,7 +213,7 @@ export function DocsNav() {
                 href={`#${group.id}`}
                 onClick={() => handleClick(group.id)}
                 aria-current={isGroupActive ? "true" : undefined}
-                className={`flex w-auto items-center justify-between gap-2 whitespace-nowrap rounded-md border-[1.5px] px-3 py-2 text-[13px] leading-[1.65] transition-colors lg:w-full lg:whitespace-normal ${
+                className={`flex w-auto items-center justify-between gap-2 whitespace-nowrap border-[1.5px] px-3 py-2 text-[13px] leading-[1.65] transition-colors lg:w-full lg:whitespace-normal ${
                   isGroupActive ? linkActive : linkIdle
                 }`}
               >

@@ -29,7 +29,7 @@ export default function NotFound() {
               Error 404
             </p>
 
-            <h1 className="mt-6 text-balance text-4xl leading-[1.1] text-primary sm:text-5xl">
+            <h1 className="mt-6 text-balance text-4xl leading-[1.15] text-primary sm:text-5xl">
               Page not found.
             </h1>
             <p className="mt-5 max-w-xl text-pretty text-[15px] leading-[1.65] text-muted">
@@ -47,7 +47,7 @@ export default function NotFound() {
               </Link>
               <Link
                 href="/docs"
-                className="inline-flex items-center justify-center gap-2 border-[1.5px] border-hairline bg-surface px-5 py-3 text-sm font-medium text-primary transition-colors hover:border-accent"
+                className="inline-flex items-center justify-center gap-2 border-[1.5px] border-hairline bg-surface px-5 py-3 text-sm font-normal text-primary transition-colors hover:border-accent"
               >
                 <span>Open documentation</span>
               </Link>
