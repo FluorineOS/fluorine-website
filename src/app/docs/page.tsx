@@ -259,10 +259,10 @@ export default function DocsPage() {
                     head={["Property", "Release value"]}
                     rows={[
                       ["Image file", "FluorineOS-0.4.0-amd64.iso"],
-                      ["Image size", "1763039232 bytes (1.64 GiB)"],
+                      ["Image size", "1966788608 bytes (1.83 GiB)"],
                       [
                         "SHA-256",
-                        "f6668c7f866b2cafa14e86114dc0ef1c8e6b405fd63fd65460fde2ea8997ba7c",
+                        "bce11aaaa52c8da7b63501b743b28687ed9bd04c856ea9ad615cd20dc1d6682a",
                       ],
                     ]}
                   />
