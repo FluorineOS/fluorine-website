@@ -44,6 +44,20 @@ type Release = {
 
 const releases: Release[] = [
   {
+    version: "0.4.0",
+    name: "Theme system and current packages",
+    summary:
+      "The 0.4.0 image ships the desktop work that was documented but missing from 0.3.0: a token-based theme system, a rebuilt bar and notification centre, completed icons, and an offline install whose packages match the repository.",
+    notes: [
+      "fluorine-desktop 0.18.14 refreshes the Waybar power module on a signal, makes one theme switch reach every surface, and renders the store window before querying packages.",
+      "fluorine-artwork 0.9.4 adds theme/tokens.css and tokens.json as the single source for surface colours, focus rings, and motion, plus six theme packs under /usr/share/fluorineos/themes.",
+      "The icon theme now covers places, applications, actions, and status at the sizes the desktop uses.",
+      "CJK fonts with opt-in Fcitx5, Wayland screen recording, clipboard persistence, and native Wayland Firefox ship in the desktop package.",
+      "The image enables a persistent 200 MiB journal and unattended security updates, and keeps Bluetooth off at boot while leaving org.bluez D-Bus activatable.",
+      "Installer branding and image identity report 0.4.0, and build-time checks refuse an image whose package versions differ from the staged .deb files.",
+    ],
+  },
+  {
     version: "0.3.0",
     name: "Desktop control and maintenance",
     summary:

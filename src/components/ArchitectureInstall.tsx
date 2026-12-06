@@ -124,7 +124,7 @@ const steps: { label: string; title: string; description: string; command: strin
     title: "Verify the download",
     description:
       "Compare the image against the published checksum before writing it to removable media.",
-    command: "sha256sum -c FluorineOS-0.3.0-amd64.iso.sha256",
+    command: "sha256sum -c FluorineOS-0.4.0-amd64.iso.sha256",
   },
   {
     label: "Step 2",
@@ -132,7 +132,7 @@ const steps: { label: string; title: string; description: string; command: strin
     description:
       "Replace /dev/sdX with your target device. Everything on that device will be erased.",
     command:
-      "sudo dd if=FluorineOS-0.3.0-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync",
+      "sudo dd if=FluorineOS-0.4.0-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync",
   },
   {
     label: "Step 3",
@@ -170,7 +170,7 @@ const flintSteps: { title: string; description: string }[] = [
   {
     title: "Drop the image onto Flint",
     description:
-      "Drag FluorineOS-0.3.0-amd64.iso into the window. Flint computes its SHA-256 checksum before anything touches a drive.",
+      "Drag FluorineOS-0.4.0-amd64.iso into the window. Flint computes its SHA-256 checksum before anything touches a drive.",
   },
   {
     title: "Pick the drive and flash",
@@ -180,8 +180,8 @@ const flintSteps: { title: string; description: string }[] = [
 ];
 
 const releaseImage = {
-  version: "0.3.0",
-  name: "FluorineOS-0.3.0-amd64.iso",
+  version: "0.4.0",
+  name: "FluorineOS-0.4.0-amd64.iso",
   size: "1.64 GiB (1763039232 bytes)",
   digest: "f6668c7f866b2cafa14e86114dc0ef1c8e6b405fd63fd65460fde2ea8997ba7c",
 };
@@ -241,7 +241,7 @@ export function ArchitectureInstall() {
               </p>
             </div>
             <Link
-              href="https://github.com/FluorineOS/fluorine/releases/tag/v0.3.0"
+              href="https://github.com/FluorineOS/fluorine/releases/tag/v0.4.0"
               className="inline-flex shrink-0 items-center justify-center gap-2 border-[1.5px] border-hairline bg-surface px-3 py-2 text-[12px] font-normal text-primary transition-colors hover:border-accent"
             >
               <IconDownload className="h-3.5 w-3.5" />

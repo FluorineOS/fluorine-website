@@ -175,12 +175,12 @@ export function Navbar() {
             <span>GitHub</span>
           </a>
           <a
-            href="https://github.com/FluorineOS/fluorine/releases/tag/v0.3.0"
+            href="https://github.com/FluorineOS/fluorine/releases/tag/v0.4.0"
             className="inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap bg-accent px-3.5 text-[12px] font-semibold text-canvas transition-colors hover:bg-accent-hover"
           >
             <IconDownload className="h-3.5 w-3.5" />
             <span>
-              Download<span className="hidden sm:inline"> 0.3.0</span>
+              Download<span className="hidden sm:inline"> 0.4.0</span>
             </span>
           </a>
           <button
