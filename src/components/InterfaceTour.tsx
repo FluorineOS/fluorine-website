@@ -153,7 +153,7 @@ export function InterfaceTour() {
             height={1080}
             className="h-auto w-full border-[1.5px] border-hairline"
           />
-          <p className="mt-2 text-[10px] uppercase tracking-[0.1em] text-muted/60">
+          <p className="mt-2 text-[10px] uppercase tracking-[0.1em] text-muted">
             © Gowtham G.K / FluorineOS
           </p>
         </div>

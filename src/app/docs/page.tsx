@@ -140,7 +140,7 @@ function DocSection({
                       This portal and documentation site for FluorineOS.
                     </li>
                   </ul>
-                  <p className="mt-4 text-[12px] text-muted/60">
+                  <p className="mt-4 text-[12px] text-muted">
                     All repositories are free software under permissive licenses. See
                     each repository for specific licensing information.
                   </p>

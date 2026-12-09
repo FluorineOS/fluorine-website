@@ -134,7 +134,7 @@ export function ArchitectureInstall() {
                 {releaseInfo.name}
               </p>
               <p className="mt-1 text-[13px]">{releaseInfo.size}</p>
-              <p className="mt-1 text-[13px]">
+              <p className="mt-1 break-all text-[13px]">
                 SHA-256{" "}{releaseInfo.digest}
               </p>
             </div>
@@ -165,7 +165,7 @@ export function ArchitectureInstall() {
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border border-[1.5px] border-hairline bg-canvas font-mono text-[12px] text-accent">
                     {i + 1}
                   </span>
-                  <div className="flex-1">
+                  <div className="min-w-0 flex-1">
                     <h4 className="font-medium text-primary">{step.title}</h4>
                     <p className="mt-1 text-[13px] leading-relaxed text-muted">
                       {step.description}
