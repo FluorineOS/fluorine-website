@@ -236,7 +236,7 @@ export function ArchitectureInstall() {
             <CodeBlock
               command={`sudo install -d -m 0755 /usr/share/keyrings
 curl -fsSL https://fluorineos.github.io/apt-repo/fluorineos-archive-keyring.asc | sudo tee /usr/share/keyrings/fluorineos-archive-keyring.asc > /dev/null
-sudo tee /etc/apt/sources.list.d/fluorineos.sources > /dev/null <<'EOF'
+sudo tee /etc/apt/sources.list.d/fluorineos-bootstrap.sources > /dev/null <<'EOF'
 Types: deb
 URIs: https://fluorineos.github.io/apt-repo
 Suites: trixie
@@ -246,6 +246,7 @@ Signed-By: /usr/share/keyrings/fluorineos-archive-keyring.asc
 EOF
 sudo apt-get update
 sudo apt-get install -y fluorine-keyring
+sudo rm -f /etc/apt/sources.list.d/fluorineos-bootstrap.sources
 sudo apt-get update
 sudo apt-get install -y fluorine-desktop`}
             />
