@@ -894,7 +894,7 @@ systemctl restart greetd`}
                       compositor render without hardware acceleration.
                     </p>
                     <p>
-                      The option belongs to the live medium's boot menu. The
+                      The option belongs to the boot menu of the live medium. The
                       installed system boots its normal GRUB entry; if a GPU driver
                       regression leaves it without a session, add{" "}
                       <code>systemd.setenv=WLR_RENDERER_ALLOW_SOFTWARE=1</code> to
