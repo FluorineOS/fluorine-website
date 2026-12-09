@@ -894,9 +894,13 @@ systemctl restart greetd`}
                       compositor render without hardware acceleration.
                     </p>
                     <p>
-                      Installed systems keep the same option in the GRUB menu. Use it
-                      once to reach a working session, then confirm that the kernel
-                      driver for the GPU is loaded before removing the option.
+                      The option belongs to the live medium's boot menu. The
+                      installed system boots its normal GRUB entry; if a GPU driver
+                      regression leaves it without a session, add{" "}
+                      <code>systemd.setenv=WLR_RENDERER_ALLOW_SOFTWARE=1</code> to
+                      the kernel command line once, reach a working session, and
+                      confirm that the kernel driver for the GPU is loaded before
+                      removing it.
                     </p>
                   </Prose>
                   <CodeBlock
