@@ -11,7 +11,6 @@ interface TourShot {
   src: string;
   alt: string;
   caption: string;
-  attribution: string;
 }
 
 const shots: TourShot[] = [
@@ -23,7 +22,6 @@ const shots: TourShot[] = [
     alt: "FluorineOS desktop with a single top Waybar over the AMOLED canvas.",
     caption:
       "The default session: one top-only Waybar, the lime accent reserved for active state, and the shipped wallpaper.",
-    attribution: "© Gowtham G.K / FluorineOS",
   },
   {
     id: "system-menu",
@@ -33,7 +31,6 @@ const shots: TourShot[] = [
     alt: "The FluorineOS system menu (flr-ctl) open over the desktop.",
     caption:
       "flr-ctl gathers network, Bluetooth, display, audio, power and session actions in one keyboard-first menu.",
-    attribution: "© Gowtham G.K / FluorineOS",
   },
   {
     id: "wallpapers",
@@ -43,7 +40,6 @@ const shots: TourShot[] = [
     alt: "The FluorineOS wallpaper picker showing the shipped 4K wallpapers.",
     caption:
       "flr-wall switches between the shipped 4K AMOLED set and your own images in ~/Pictures/Wallpapers.",
-    attribution: "© Gowtham G.K / FluorineOS",
   },
   {
     id: "lockscreen",
@@ -53,7 +49,6 @@ const shots: TourShot[] = [
     alt: "The FluorineOS hyprlock lock screen with the password field focused.",
     caption:
       "hyprlock is the only locker: SUPER + L locks on demand, and hypridle locks after ten idle minutes.",
-    attribution: "© Gowtham G.K / FluorineOS",
   },
 ]
 
