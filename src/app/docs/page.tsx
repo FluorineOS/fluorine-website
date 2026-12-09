@@ -78,7 +78,9 @@ function DocSection({
       </h2>
       <p className="mt-3 text-[15px] leading-[1.65] text-muted">{summary}</p>
       <div className="mt-6 space-y-8">{children}</div>
-    
+      {id === "installation" ? (
+        <>
+
               <div>
                 <SubHeading id="architecture">Architecture</SubHeading>
                 <Prose>
@@ -91,10 +93,10 @@ function DocSection({
                     highly customizable status bar that displays system information,
                     notifications, and the current workspace. SwayNC provides system
                     notifications. The Calamares installer handles the installation
-                    process, while the fluorine-* CLI utilities (flr-doctor, flr-keys,
+                    process, while the flr-* CLI utilities (flr-doctor, flr-mode,
                     flr-power, flr-shot, flr-update, flr-ctl) provide system
-                    diagnostics, profile management, screenshot capture, and APT
-                    repository management. The Artwork and theming package provides
+                    diagnostics, profile management, screenshot capture, and
+                    package maintenance. The Artwork and theming package provides
                     AMOLED wallpapers, Plymouth boot splash, fastfetch branding, and
                     GTK/Qt configuration. Package distribution is handled through the
                     signed APT repository published via GitHub Pages.
@@ -144,7 +146,9 @@ function DocSection({
                   </p>
                 </Prose>
               </div>
-</section>
+        </>
+      ) : null}
+    </section>
   );
 }
 
@@ -393,8 +397,8 @@ export default function DocsPage() {
                       Boot the medium and wait for the Hyprland live session. Press{" "}
                       <Kbd>SUPER</Kbd> + <Kbd>Escape</Kbd> to open the system menu and
                       choose <code>Install FluorineOS</code>, then follow six steps.
-                      The shipped desktop file is only reachable through a file
-                      manager, because Hyprland draws no desktop.
+                      The same installer is a tile on the live desktop and a button
+                      in the welcome window; Hyprland itself draws no desktop icons.
                     </p>
                     <ol className="list-decimal space-y-2 pl-5">
                       <li>
@@ -456,10 +460,12 @@ export default function DocsPage() {
                       and launches the compositor.
                     </p>
                     <p>
-                      The first interactive login shows the keybinding cheat sheet
-                      once. Dismissing it writes a marker under{" "}
-                      <code>~/.local/state/fluorine/</code>, so later logins start
-                      directly in the session.
+                      The first interactive login opens the welcome window
+                      (flr-welcome), which covers the desktop, the shortcuts
+                      worth knowing and, on the live medium, the installer.
+                      Dismissing it writes{" "}
+                      <code>~/.local/state/fluorine/welcomed</code>, so later
+                      logins start directly in the session.
                     </p>
                   </Prose>
                 </div>
@@ -480,16 +486,16 @@ export default function DocsPage() {
                     rows={[
                       [
                         <span key="ws">
-                          <Kbd>SUPER</Kbd> + <Kbd>1..9</Kbd>
+                          <Kbd>SUPER</Kbd> + <Kbd>1..9</Kbd> <Kbd>0</Kbd>
                         </span>,
-                        "Focus workspace 1 through 9",
+                        "Focus workspace 1 through 10 (0 is the tenth)",
                       ],
                       [
                         <span key="ws-move">
                           <Kbd>SUPER</Kbd> + <Kbd>Shift</Kbd> +{" "}
-                          <Kbd>1..9</Kbd>
+                          <Kbd>1..9</Kbd> <Kbd>0</Kbd>
                         </span>,
-                        "Move the focused window to workspace 1 through 9",
+                        "Move the focused window to workspace 1 through 10",
                       ],
                       [
                         <span key="focus-arrows">
@@ -580,6 +586,36 @@ export default function DocsPage() {
                           <Kbd>SUPER</Kbd> + <Kbd>/</Kbd>
                         </span>,
                         "Show the keybinding cheat sheet with flr-keys",
+                      ],
+                      [
+                        <span key="menu">
+                          <Kbd>SUPER</Kbd> + <Kbd>Escape</Kbd>
+                        </span>,
+                        "Open the system menu (flr-ctl)",
+                      ],
+                      [
+                        <span key="control">
+                          <Kbd>SUPER</Kbd> + <Kbd>Shift</Kbd> + <Kbd>C</Kbd>
+                        </span>,
+                        "Open the control centre (flr-control)",
+                      ],
+                      [
+                        <span key="wall">
+                          <Kbd>SUPER</Kbd> + <Kbd>W</Kbd>
+                        </span>,
+                        "Open the wallpaper picker (flr-wall)",
+                      ],
+                      [
+                        <span key="store">
+                          <Kbd>SUPER</Kbd> + <Kbd>S</Kbd>
+                        </span>,
+                        "Open the application hub (flr-store)",
+                      ],
+                      [
+                        <span key="settings">
+                          <Kbd>SUPER</Kbd> + <Kbd>,</Kbd>
+                        </span>,
+                        "Open Settings (flr-settings)",
                       ],
                       [
                         <span key="vol">
@@ -765,7 +801,7 @@ export default function DocsPage() {
                   <CodeBlock
                     label="~/.config/hypr/hyprland.lua"
                     code={`-- Launch a specific application
-hl.bind("SUPER + T", hl.dsp.exec_cmd("thunar"))
+hl.bind("SUPER + G", hl.dsp.exec_cmd("thunar"))
 
 -- Move a window to workspace 5
 hl.bind("SUPER + SHIFT + 5", hl.dsp.window.move({ workspace = 5 }))`}
@@ -829,7 +865,8 @@ hl.bind("SUPER + SHIFT + 5", hl.dsp.window.move({ workspace = 5 }))`}
                       When the session stops responding, switch to a text console
                       with <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>F3</Kbd> and log in
                       with the same account. Return to the graphical session with{" "}
-                      <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>F1</Kbd>.
+                      <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>F7</Kbd>, the virtual
+                      console greetd and the session run on.
                     </p>
                     <p>
                       From the console, <code>flr-doctor</code> reports the service

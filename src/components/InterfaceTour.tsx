@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Section } from "./Section";
 
@@ -17,31 +18,31 @@ const shots: TourShot[] = [
   {
     id: "desktop",
     tab: "Desktop",
-    shortcut: "SUPER + Escape",
-    src: "/screenshots/desktop.png",
-    alt: "FluorineOS default desktop with Waybar and tiled terminals.",
+    shortcut: "Default session",
+    src: "/screenshots/desktop-grid.png",
+    alt: "FluorineOS desktop with a single top Waybar over the AMOLED canvas.",
     caption:
-      "Clean desktop with a single top-only Waybar and two tiled Kitty terminals on the left.",
+      "The default session: one top-only Waybar, the lime accent reserved for active state, and the shipped wallpaper.",
     attribution: "© Gowtham G.K / FluorineOS",
   },
   {
-    id: "control-centre",
-    tab: "Control centre",
-    shortcut: "SUPER + W",
-    src: "/screenshots/control-centre.png",
-    alt: "FluorineOS control centre opened with flr-ctl helpers.",
+    id: "system-menu",
+    tab: "System menu",
+    shortcut: "SUPER + Escape",
+    src: "/screenshots/control-menu.png",
+    alt: "The FluorineOS system menu (flr-ctl) open over the desktop.",
     caption:
-      "Press SUPER + W to open the control centre. Shows flr-ctl helpers for window management.",
+      "flr-ctl gathers network, Bluetooth, display, audio, power and session actions in one keyboard-first menu.",
     attribution: "© Gowtham G.K / FluorineOS",
   },
   {
     id: "wallpapers",
     tab: "Wallpapers",
     shortcut: "SUPER + W",
-    src: "/screenshots/wallpapers.png",
-    alt: "FluorineOS 4K AMOLED wallpaper selector.",
+    src: "/screenshots/wallpaper-switcher.png",
+    alt: "The FluorineOS wallpaper picker showing the shipped 4K wallpapers.",
     caption:
-      "Four 3840x2160 AMOLED wallpapers available via flr-wall. Colors match the #B4F03A accent.",
+      "flr-wall switches between the shipped 4K AMOLED set and your own images in ~/Pictures/Wallpapers.",
     attribution: "© Gowtham G.K / FluorineOS",
   },
   {
@@ -49,29 +50,9 @@ const shots: TourShot[] = [
     tab: "Lock screen",
     shortcut: "SUPER + L",
     src: "/screenshots/lockscreen.png",
-    alt: "FluorineOS hyprlock lock screen.",
+    alt: "The FluorineOS hyprlock lock screen with the password field focused.",
     caption:
-      "Press SUPER + L to lock. Lime-bordered password field indicates focus state.",
-    attribution: "© Gowtham G.K / FluorineOS",
-  },
-  {
-    id: "developer",
-    tab: "Developer workspace",
-    shortcut: "SUPER + D then SUPER + E",
-    src: "/screenshots/developer-workspace.png",
-    alt: "FluorineOS developer workspace with tiled applications.",
-    caption:
-      "Two tiled Kitty terminals with fastfetch on the left. Waybar runs along the top edge.",
-    attribution: "© Gowtham G.K / FluorineOS",
-  },
-  {
-    id: "settings",
-    tab: "Settings",
-    shortcut: "SUPER + Shift + S",
-    src: "/screenshots/settings.png",
-    alt: "FluorineOS settings application.",
-    caption:
-      "The settings app lets you configure appearance, hardware, and system preferences.",
+      "hyprlock is the only locker: SUPER + L locks on demand, and hypridle locks after ten idle minutes.",
     attribution: "© Gowtham G.K / FluorineOS",
   },
 ]
@@ -164,13 +145,13 @@ export function InterfaceTour() {
         className="mt-6 grid max-w-5xl mx-auto grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
       >
         <div className="border-[1.5px] border-hairline bg-surface p-2 sm:p-3">
-          <img
+          <Image
             key={active.id}
             src={active.src}
             alt={active.alt}
-            loading="lazy"
-            decoding="async"
-            className="w-full h-auto border-[1.5px] border-hairline rounded-md"
+            width={1920}
+            height={1080}
+            className="h-auto w-full border-[1.5px] border-hairline"
           />
           <p className="mt-2 text-[10px] uppercase tracking-[0.1em] text-muted/60">
             © Gowtham G.K / FluorineOS

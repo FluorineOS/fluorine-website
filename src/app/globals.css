@@ -15,21 +15,18 @@
 
 @theme {
   --color-canvas: var(--bg-canvas);
-  --color-secondary: var(--bg-secondary);
+  --color-surface: var(--bg-secondary);
   --color-elevated: var(--bg-elevated);
-  --color-text-main: var(--text-main);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-  --color-accent-primary: var(--accent-primary);
+  --color-hairline: var(--border-subtle);
+  --color-primary: var(--text-main);
+  --color-muted: var(--text-secondary);
+  --color-accent: var(--accent-primary);
   --color-accent-hover: var(--accent-hover);
-  --color-border-subtle: var(--border-subtle);
   --color-accented: var(--accented);
+  --color-warning: #d29922;
 
   --font-display: var(--font-sans), sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-
-  --font-sans: "Inter var", system-ui, sans-serif;
-  --font-display-headline: "SF Pro Display", "Inter var", system-ui, sans-serif;
+  --font-display-headline: var(--font-sans), "SF Pro Display", system-ui, sans-serif;
 
   --radius-sm: 0.125rem;
   --radius-md: 0.25rem;
@@ -91,7 +88,7 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--text-muted) var(--border-hairline);
+    scrollbar-color: var(--text-muted) var(--border-subtle);
   }
 
   ::-webkit-scrollbar {
@@ -100,7 +97,7 @@
   }
 
   ::-webkit-scrollbar-track {
-    background-color: var(--border-hairline);
+    background-color: var(--border-subtle);
   }
 
   ::-webkit-scrollbar-thumb {

@@ -13,58 +13,168 @@ interface KeybindingItem {
 const keybindings: KeybindingItem[] = [
   {
     keys: ["SUPER", "Return"],
-    action: "Launch Kitty terminal emulator",
+    action: "Launch the Kitty terminal",
     category: "Applications",
   },
   {
     keys: ["SUPER", "D"],
-    action: "Launch Fuzzel application launcher",
+    action: "Open the Fuzzel launcher",
     category: "Applications",
   },
   {
     keys: ["SUPER", "E"],
-    action: "Launch Thunar file manager",
+    action: "Open the Thunar file manager",
+    category: "Applications",
+  },
+  {
+    keys: ["SUPER", "S"],
+    action: "Open the application hub (flr-store)",
     category: "Applications",
   },
   {
     keys: ["SUPER", "Q"],
-    action: "Close active focused window",
+    action: "Close the focused window",
     category: "Window Management",
   },
   {
     keys: ["SUPER", "V"],
-    action: "Toggle active window floating state",
+    action: "Toggle floating for the focused window",
     category: "Window Management",
   },
   {
     keys: ["SUPER", "F"],
-    action: "Toggle active window fullscreen mode",
+    action: "Toggle fullscreen for the focused window",
     category: "Window Management",
   },
   {
-    keys: ["SUPER", "Shift", "S"],
-    action: "Interactive screenshot selection (flr-shot)",
+    keys: ["SUPER", "P"],
+    action: "Toggle pseudo-tiling",
+    category: "Window Management",
+  },
+  {
+    keys: ["SUPER", "T"],
+    action: "Toggle the dwindle split direction",
+    category: "Window Management",
+  },
+  {
+    keys: ["SUPER", "Tab"],
+    action: "Cycle to the next window (add Shift to go back)",
+    category: "Window Management",
+  },
+  {
+    keys: ["SUPER", "Arrow"],
+    action: "Move focus in that direction",
+    category: "Window Management",
+  },
+  {
+    keys: ["SUPER", "H", "J", "K", ";"],
+    action: "Move focus left, down, up, right",
+    category: "Window Management",
+  },
+  {
+    keys: ["SUPER", "Shift", "Arrow"],
+    action: "Swap the focused window with its neighbour",
+    category: "Window Management",
+  },
+  {
+    keys: ["SUPER", "Alt", "Arrow"],
+    action: "Resize the focused window by 40 px",
+    category: "Window Management",
+  },
+  {
+    keys: ["SUPER", "drag"],
+    action: "Move a window with the pointer (right-drag resizes)",
+    category: "Window Management",
+  },
+  {
+    keys: ["SUPER", "1..9", "0"],
+    action: "Switch to workspace 1 through 10",
+    category: "Workspaces",
+  },
+  {
+    keys: ["SUPER", "Shift", "1..9", "0"],
+    action: "Move the focused window to workspace 1 through 10",
+    category: "Workspaces",
+  },
+  {
+    keys: ["SUPER", "mouse wheel"],
+    action: "Walk to the previous or next workspace",
+    category: "Workspaces",
+  },
+  {
+    keys: ["SUPER", "Escape"],
+    action: "Open the system menu (flr-ctl)",
     category: "Session & Utilities",
   },
   {
-    keys: ["SUPER", "/"],
-    action: "Display interactive keybinding cheat sheet (flr-keys)",
+    keys: ["SUPER", "Shift", "C"],
+    action: "Open the control centre (flr-control)",
+    category: "Session & Utilities",
+  },
+  {
+    keys: ["SUPER", ","],
+    action: "Open Settings (flr-settings)",
+    category: "Session & Utilities",
+  },
+  {
+    keys: ["SUPER", "M"],
+    action: "Open the workstation profile picker (flr-mode)",
+    category: "Session & Utilities",
+  },
+  {
+    keys: ["SUPER", "W"],
+    action: "Open the wallpaper picker (flr-wall)",
     category: "Session & Utilities",
   },
   {
     keys: ["SUPER", "L"],
-    action: "Lock workstation session immediately (hyprlock)",
+    action: "Lock the session (hyprlock)",
     category: "Session & Utilities",
   },
   {
-    keys: ["SUPER", "1..9"],
-    action: "Switch to workspace 1 through 9",
-    category: "Workspaces",
+    keys: ["SUPER", "N"],
+    action: "Toggle the notification centre",
+    category: "Session & Utilities",
   },
   {
-    keys: ["SUPER", "Shift", "1..9"],
-    action: "Move active window to workspace 1 through 9",
-    category: "Workspaces",
+    keys: ["SUPER", "C"],
+    action: "Search the clipboard history",
+    category: "Session & Utilities",
+  },
+  {
+    keys: ["SUPER", "/"],
+    action: "Show the keybinding cheat sheet (flr-keys)",
+    category: "Session & Utilities",
+  },
+  {
+    keys: ["SUPER", "Shift", "S"],
+    action: "Capture a screen region (flr-shot)",
+    category: "Session & Utilities",
+  },
+  {
+    keys: ["Print"],
+    action: "Capture the whole screen (flr-shot --full)",
+    category: "Session & Utilities",
+  },
+  {
+    keys: ["SUPER", "Shift", "R"],
+    action: "Record the screen (flr-record)",
+    category: "Session & Utilities",
+  },
+  {
+    keys: ["SUPER", "Shift", "N"],
+    action: "Cycle the display shader",
+    category: "Session & Utilities",
+  },
+  {
+    keys: ["Volume", "Mute", "Mic"],
+    action: "Adjust or mute audio through flr-osd",
+    category: "Session & Utilities",
+  },
+  {
+    keys: ["Brightness"],
+    action: "Adjust panel or keyboard backlight through flr-osd",
+    category: "Session & Utilities",
   },
 ];
 
