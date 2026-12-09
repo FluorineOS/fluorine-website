@@ -2,36 +2,44 @@
 
 :root {
   --bg-canvas: #000000;
-  --bg-surface: #0A0D10;
-  --border-hairline: #1C2229;
+  --bg-secondary: #080A08;
+  --bg-elevated: #0D100D;
+  --text-main: #F2F3EE;
+  --text-secondary: #969A91;
+  --text-muted: #686D65;
   --accent-primary: #B4F03A;
   --accent-hover: var(--accent-primary);
-  --accent-selection: #2A3812;
-  --text-primary: #E2E8F0;
-  --text-muted: #8B949E;
-  --status-warning: #D29922;
+  --border-subtle: #1E2327;
+  --accented: #B4F03A;
 }
 
 @theme {
   --color-canvas: var(--bg-canvas);
-  --color-surface: var(--bg-surface);
-  --color-hairline: var(--border-hairline);
-  --color-accent: var(--accent-primary);
+  --color-secondary: var(--bg-secondary);
+  --color-elevated: var(--bg-elevated);
+  --color-text-main: var(--text-main);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent-primary: var(--accent-primary);
   --color-accent-hover: var(--accent-hover);
-  --color-selection: var(--accent-selection);
-  --color-primary: var(--text-primary);
-  --color-muted: var(--text-muted);
-  --color-warning: var(--status-warning);
+  --color-border-subtle: var(--border-subtle);
+  --color-accented: var(--accented);
 
-  /* --font-sans and --font-mono are supplied by next/font on the <html>
-     element. Display headings use the same sans family as the interface. */
   --font-display: var(--font-sans), sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --font-sans: "Inter var", system-ui, sans-serif;
+  --font-display-headline: "SF Pro Display", "Inter var", system-ui, sans-serif;
+
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
 }
 
 @layer base {
   html {
     background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    color: var(--text-main);
     font-family: var(--font-sans), system-ui, sans-serif;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -42,22 +50,20 @@
     margin: 0;
     padding: 0;
     background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    color: var(--text-main);
     font-family: var(--font-sans), sans-serif;
-    line-height: 1.65;
+    line-height: 1.6;
   }
 
-  /* Display headings share the interface typeface and stay on supported weights. */
   h1,
   h2,
   .font-display {
-    font-family: var(--font-display);
+    font-family: var(--font-display-headline), var(--font-sans), system-ui, sans-serif;
     font-weight: 400;
     font-synthesis: none;
     letter-spacing: 0.02em;
   }
 
-  /* UI tier: h3 card titles, buttons, and body copy stay on Space Grotesk. */
   h3,
   h4,
   h5,
@@ -65,19 +71,17 @@
     font-family: var(--font-sans), sans-serif;
   }
 
-  /* Monospace tier: code, terminal panes, and keycaps. */
   code,
   pre,
   kbd,
   samp,
   .font-mono {
-    font-family: var(--font-mono), monospace;
+    font-family: ui-monospace, monospace;
   }
 
-
   ::selection {
-    background-color: var(--accent-selection);
-    color: var(--text-primary);
+    background-color: #2A3812;
+    color: var(--text-main);
   }
 
   :focus-visible {

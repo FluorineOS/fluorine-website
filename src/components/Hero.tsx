@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { IconDownload, IconExternal } from "./Icons";
 
-const platformMeta = ["Debian 13 Trixie", "Hyprland 0.55+", "amd64 (x86_64)"];
-
 export function Hero() {
   return (
     <section
@@ -18,33 +16,20 @@ export function Hero() {
 
           <h1
             id="hero-title"
-            className="mt-7 max-w-[13ch] text-balance text-[2.5rem] leading-[1.15] text-primary sm:text-6xl lg:text-7xl"
+            className="mt-7 max-w-[15ch] text-balance text-[2.75rem] leading-[1.15] text-primary sm:text-5xl lg:text-6xl"
           >
             FluorineOS Workstation
           </h1>
 
-          <p className="mt-5 max-w-2xl text-pretty text-[15px] leading-[1.6] text-muted sm:text-base">
+          <p className="mt-4 max-w-2xl text-pretty text-[15px] leading-relaxed text-muted sm:text-base">
             Native Lua configuration and an offline Calamares installer for a
             Debian 13 desktop.
           </p>
 
-          <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-            {platformMeta.map((item, index) => (
-              <li key={item} className="flex items-center gap-3">
-                <span>{item}</span>
-                {index < platformMeta.length - 1 ? (
-                  <span aria-hidden="true" className="text-hairline">
-                    /
-                  </span>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+          <div className="mt-6 flex w-full flex-col sm:flex-row items-center justify-center gap-3 sm:items-center">
             <Link
               href="https://github.com/FluorineOS/fluorine/releases/tag/v0.4.0"
-              className="inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-accent-hover"
+              className="inline-flex items-center justify-center gap-2 bg-accent px-5 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-accented"
             >
               <IconDownload className="h-4 w-4" />
               <span>Download ISO 0.4.0</span>
@@ -61,7 +46,6 @@ export function Hero() {
             </Link>
           </div>
         </div>
-
       </div>
     </section>
   );

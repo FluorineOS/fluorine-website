@@ -16,29 +16,29 @@ const shots: TourShot[] = [
   {
     id: "desktop-grid",
     tab: "Desktop",
-    shortcut: "Tiled Kitty and Waybar",
+    shortcut: "SUPER + Escape",
     src: "/screenshots/desktop-grid.png",
-    alt: "Two tiled Kitty terminal windows on the FluorineOS desktop with the Waybar status bar along the top edge.",
+    alt: "Clean FluorineOS desktop with single top Waybar and tiled Kitty terminals.",
     caption:
-      "Two tiled Kitty windows. fastfetch reports the kernel, compositor, and package versions on the left; flr-doctor lists its session checks on the right. Waybar runs along the top edge.",
+      "The default desktop shows a minimal Waybar along the top edge with two tiled Kitty terminals and a fastfetch overview on the left.",
   },
   {
     id: "control-menu",
     tab: "Control menu",
     shortcut: "SUPER + Escape",
     src: "/screenshots/control-menu.png",
-    alt: "Fuzzel command menu opened over the desktop listing the flr-ctl helper commands.",
+    alt: "Fuzzel command menu opened over the desktop listing flr-ctl helper commands.",
     caption:
-      "flr-ctl opens a Fuzzel command menu over the desktop and lists the flr-* helpers with the shortcut that runs each one.",
+      "Press SUPER + Escape to open Fuzzel with flr-ctl helpers for window management and session control.",
   },
   {
     id: "wallpaper-switcher",
     tab: "Wallpapers",
     shortcut: "SUPER + W",
     src: "/screenshots/wallpaper-switcher.png",
-    alt: "The flr-wall picker listing the packaged wallpapers over the fluorine-topo wallpaper.",
+    alt: "Flower wallpaper picker listing the packaged 4K AMOLED wallpapers.",
     caption:
-      "flr-wall lists the four packaged 3840x2160 wallpapers. The selection is written to the session state and applied to swaybg, and hyprlock picks up the same path.",
+      "Press SUPER + W to open flr-wall. The selection is written to session state and applied to swaybg.",
   },
   {
     id: "lockscreen",
@@ -47,9 +47,21 @@ const shots: TourShot[] = [
     src: "/screenshots/lockscreen.png",
     alt: "hyprlock lock screen showing the current wallpaper, clock, and password field.",
     caption:
-      "hyprlock draws over the current wallpaper with the clock, session state, and a bordered password field that focuses in lime.",
+      "Press SUPER + L to lock the session with hyprlock. The lime border indicates the focused password field.",
   },
 ];
+
+function tabClassName(selected: boolean): string {
+  return selected
+    ? "border-accent bg-canvas text-accent"
+    : "border-hairline bg-surface hover:border-accent text-primary hover:text-accent";
+}
+
+function spanClassName(selected: boolean, isShortcut: boolean): string {
+  return isShortcut
+    ? `mt-0.5 text-[10px] uppercase tracking-[0.1em] ${selected ? "text-accent" : "text-muted"}`
+    : `text-[11px] font-semibold ${selected ? "text-accent" : "text-primary"}`;
+}
 
 export function InterfaceTour() {
   const [activeId, setActiveId] = useState(shots[0].id);
@@ -75,7 +87,7 @@ export function InterfaceTour() {
       <div
         role="tablist"
         aria-label="Desktop screenshots"
-        className="flex flex-wrap gap-2"
+        className="flex flex-wrap gap-2 -mb-2 pt-2 border-b-[1.5px] border-hairline bg-surface"
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") {
             event.preventDefault();
@@ -105,20 +117,12 @@ export function InterfaceTour() {
               aria-controls="tour-panel"
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveId(shot.id)}
-              className={`border-[1.5px] px-3 py-2 text-left transition-colors ${
-                selected
-                  ? "border-accent bg-canvas"
-                  : "border-hairline bg-surface hover:border-accent"
-              }`}
+              className={tabClassName(selected)}
             >
-              <span
-                className={`block text-[12px] font-semibold ${
-                  selected ? "text-accent" : "text-primary"
-                }`}
-              >
+              <span className={spanClassName(selected, false)}>
                 {shot.tab}
               </span>
-              <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              <span className={spanClassName(selected, true)}>
                 {shot.shortcut}
               </span>
             </button>
@@ -131,25 +135,19 @@ export function InterfaceTour() {
         role="tabpanel"
         tabIndex={0}
         aria-labelledby={`tour-tab-${active.id}`}
-        className="mt-4"
+        className="mt-6 grid max-w-3xl mx-auto grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
       >
         <div className="border-[1.5px] border-hairline bg-surface p-2 sm:p-3">
-          {/* The gallery ships the captured framebuffer exactly as rendered. This
-              page is a static export, so next/image would only add an optimizer
-              that cannot run; the element stays a plain img. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             key={active.id}
             src={active.src}
             alt={active.alt}
-            width={1920}
-            height={1080}
             loading="lazy"
             decoding="async"
-            className="block h-auto w-full border-[1.5px] border-hairline"
+            className="w-full h-auto border-[1.5px] border-hairline rounded-md"
           />
         </div>
-        <p className="mt-4 max-w-3xl text-[13px] leading-[1.6] text-primary/80">
+        <p className="mt-4 max-w-2xl text-[13px] leading-relaxed text-primary/80 mx-auto">
           {active.caption}
         </p>
       </div>
