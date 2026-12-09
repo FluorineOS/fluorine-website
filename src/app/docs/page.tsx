@@ -78,7 +78,73 @@ function DocSection({
       </h2>
       <p className="mt-3 text-[15px] leading-[1.65] text-muted">{summary}</p>
       <div className="mt-6 space-y-8">{children}</div>
-    </section>
+    
+              <div>
+                <SubHeading id="architecture">Architecture</SubHeading>
+                <Prose>
+                  <p>
+                    FluorineOS is built on a layered architecture. At the base is Debian 13
+                    (Trixie), providing the package management and system utilities. Above
+                    the base system runs Hyprland 0.55+, a dynamic tiling window manager
+                    configured with Lua. Hyprland handles window management, workspace
+                    switching, and input routing. On top of Hyprland sits Waybar, a
+                    highly customizable status bar that displays system information,
+                    notifications, and the current workspace. SwayNC provides system
+                    notifications. The Calamares installer handles the installation
+                    process, while the fluorine-* CLI utilities (flr-doctor, flr-keys,
+                    flr-power, flr-shot, flr-update, flr-ctl) provide system
+                    diagnostics, profile management, screenshot capture, and APT
+                    repository management. The Artwork and theming package provides
+                    AMOLED wallpapers, Plymouth boot splash, fastfetch branding, and
+                    GTK/Qt configuration. Package distribution is handled through the
+                    signed APT repository published via GitHub Pages.
+                  </p>
+                </Prose>
+              </div>
+
+              <div>
+                <SubHeading id="repository">Repository portal</SubHeading>
+                <Prose>
+                  <p>
+                    The FluorineOS project consists of several interconnected repositories.
+                    The main <code>fluorine</code> repository is the ISO builder and
+                    primary OS configuration, containing live-build hooks, Calamares
+                    installer overrides, and build automation. Supporting repositories
+                    include:
+                  </p>
+                  <ul className="mt-4 space-y-3 text-[14px] leading-relaxed text-muted">
+                    <li>
+                      <strong>fluorine-desktop</strong><br/>
+                      Debian package with Hyprland 0.55+ Lua configuration, Waybar,
+                      Kitty, Fuzzel, SwayNC, and flr-* CLI utilities.
+                    </li>
+                    <li>
+                      <strong>fluorine-artwork</strong><br/>
+                      Debian package with 3840x2160 AMOLED SVG wallpapers, Plymouth
+                      boot splash, fastfetch branding, and assets.
+                    </li>
+                    <li>
+                      <strong>fluorine-keyring</strong><br/>
+                      Debian package with the APT archive GPG keyring and deb822
+                      sources configuration for repository verification.
+                    </li>
+                    <li>
+                      <strong>apt-repo</strong><br/>
+                      Signed Debian package archive published through GitHub Pages,
+                      providing the official APT repository for FluorineOS.
+                    </li>
+                    <li>
+                      <strong>website</strong><br/>
+                      This portal and documentation site for FluorineOS.
+                    </li>
+                  </ul>
+                  <p className="mt-4 text-[12px] text-muted/60">
+                    All repositories are free software under permissive licenses. See
+                    each repository for specific licensing information.
+                  </p>
+                </Prose>
+              </div>
+</section>
   );
 }
 
